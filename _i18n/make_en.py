@@ -54,17 +54,16 @@ for name in ('EX', 'MUS', 'RH'):
 # the 3D signs are drawn on canvases from source strings
 for fr, en in [('Marque employeur · Le Palais', 'Employer brand · Le Palais'), ('Communication · La Gare', 'Communication · La Gare'),
                ('Direction artistique · L’Atelier', 'Art direction · L’Atelier'), ('Nghi le cuoi hoi · Le Pavillon', 'Nghi le cuoi hoi · Le Pavillon'),
-               ('Accueil · chez Phuong', 'Home · chez Phuong'), ('Contact · La Poste', 'Contact · La Poste')]:
+               ('Accueil · chez moi', 'Home · chez moi'), ('Contact · La Poste', 'Contact · La Poste')]:
     s = s.replace("L2(scene,'%s'" % fr, "L2(scene,'%s'" % en)
 
 # page metadata and links
-s = s.replace('<title>Portfolio de Phuong</title>', '<title>Phuong\'s Portfolio</title>', 1)
-s = s.replace('content="Phuong Ngo · Portfolio en forme de ville"', 'content="Phuong Ngo · A portfolio shaped like a city"')
+s = s.replace('<title>Portfolio · Hà Nội</title>', '<title>Portfolio · Hà Nội</title>', 1)
 s = s.replace("content=\"SIRH et communication interne : je conçois des outils RH que l'équipe adopte vraiment, et je raconte l'entreprise à ceux qui la font.\"",
               "content=\"HRIS and internal communication: I build HR tools the team actually adopts, and I tell the company's story to the people who make it.\"")
 s = s.replace('<meta property="og:url" content="https://phuongminhngo.github.io/hn/">', '<meta property="og:url" content="https://phuongminhngo.github.io/hn/en.html">')
 s = s.replace('<link rel="canonical" href="https://phuongminhngo.github.io/hn/">', '<link rel="canonical" href="https://phuongminhngo.github.io/hn/en.html"><link rel="alternate" hreflang="fr" href="https://phuongminhngo.github.io/hn/">')
-s = s.replace('href="https://phuongminhngo.github.io/ville/essentiel.html"', 'href="https://phuongminhngo.github.io/ville/essential.html"')
+pass
 s = s.replace('<html lang="fr"', '<html lang="en"')
 for fr, en in [('} projet${', '} project${'), ('aria-label="Démo : ', 'aria-label="Demo: '), ('<i>Outils</i>', '<i>Tools</i>')]:
     assert fr in s, fr

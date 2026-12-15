@@ -55,3 +55,32 @@ SRC5 = [
  ('f:"Un cà phê sữa đá, et on parle de votre projet ?"', 'f:"A cà phê sữa đá, and we talk about your project?"'),
  ('<i>· SIRH &amp; communication interne</i></span><a class="w1" href="#about">★ Qui suis-je ?</a><button class="w2" type="button">Explorer la ville</button>', '<i>· HRIS &amp; internal communication</i></span><a class="w1" href="#about">★ Who am I?</a><button class="w2" type="button">Explore the city</button>'),
 ]
+
+# blank template: placeholders instead of the owner's details
+EXTRA5.update({
+ 'Bienvenue dans ma ville ! Présentez-vous ici en deux phrases : qui vous êtes et ce que vous faites.': 'Welcome to my city! Introduce yourself here in two sentences: who you are and what you do.',
+ 'Votre accroche : ce que vous faites, et pour qui.': 'Your tagline: what you do, and for whom.',
+ 'Années': 'Years', 'Entreprise': 'Company', 'Poste': 'Role', 'École': 'School', 'Diplôme': 'Degree', 'Expérience': 'Experience', 'Formation': 'Education',
+ 'Compétence': 'Skill', 'Outil': 'Tool', 'Langue': 'Language', 'Organiser': 'Organise', 'Créer': 'Create', 'Communiquer': 'Communicate', 'Langues': 'Languages',
+ 'Réserver un échange': 'Book a call', 'Votre lien de prise de rendez-vous': 'Your booking link', 'votre profil LinkedIn': 'your LinkedIn profile',
+ 'Dernier arrêt : la poste. On discute ?': 'Last stop: the post office. Shall we talk?',
+ 'Votre photo': 'Your photo', 'Votre nom': 'Your name', '· votre métier': '· your job', 'Chez moi →': 'Chez moi →', 'Photo': 'Photo',
+ 'Votre navigateur ne peut pas afficher la ville en 3D.': 'Your browser cannot show the city in 3D.',
+ 'Un portfolio en forme de Hà Nội, avec sept lieux à visiter.': 'A portfolio shaped like Hà Nội, with seven places to visit.',
+})
+SRC5 += [
+ ('<span class="sc">V</span><span class="px">otre</span></span><span class="l2" style="margin-left:1.5em"><span class="px">N</span><span class="sc">om</span>',
+  '<span class="sc">Y</span><span class="px">our</span></span><span class="l2" style="margin-left:1.5em"><span class="px">N</span><span class="sc">ame</span>'),
+ ('<span class="wt"><b>Votre nom</b> <i>· votre métier</i></span><a class="w1" href="#about">★ Qui suis-je ?</a><button class="w2" type="button">Explorer la ville</button>',
+  '<span class="wt"><b>Your name</b> <i>· your job</i></span><a class="w1" href="#about">★ Who am I?</a><button class="w2" type="button">Explore the city</button>'),
+ ('© 2026 · Tous droits réservés', '© 2026 · All rights reserved'),
+ ("'Autre site'", "'Other site'"),
+ ("const txt='Prochain arrêt : Hà Nội !';", "const txt='Next stop: Hà Nội!';"),
+ ("Bienvenue à Hà Nội').width>480", "Welcome to Hà Nội').width>480"),
+ ("bx.fillText('Bienvenue à Hà Nội',256,50);", "bx.fillText('Welcome to Hà Nội',256,50);"),
+ ('f:"Bienvenue dans le vieux quartier !"', 'f:"Welcome to the old quarter!"'),
+ ('f:"Le nón lá : le chapeau conique du Vietnam."', 'f:"The nón lá: Vietnam\'s conical hat."'),
+ ('<h1>Votre nom</h1><p>Votre navigateur ne peut pas afficher la ville en 3D.</p><a class="m" href="#">Mon CV en 1 page →</a>', '<h1>Your name</h1><p>Your browser cannot show the city in 3D.</p><a class="m" href="#">My one-page CV →</a>'),
+ ('content="Hà Nội, un portfolio en forme de ville"', 'content="Hà Nội, a portfolio shaped like a city"'),
+ ('content="Un portfolio en forme de Hà Nội, avec sept lieux à visiter."', 'content="A portfolio shaped like Hà Nội, with seven places to visit."'),
+]
