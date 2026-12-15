@@ -84,3 +84,4 @@ SRC5 += [
  ('content="Hà Nội, un portfolio en forme de ville"', 'content="Hà Nội, a portfolio shaped like a city"'),
  ('content="Un portfolio en forme de Hà Nội, avec sept lieux à visiter."', 'content="A portfolio shaped like Hà Nội, with seven places to visit."'),
 ]
+EXTRA5.update({'☼ Jour': '☼ Day', '☾ Nuit': '☾ Night'})
