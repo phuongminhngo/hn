@@ -1609,16 +1609,6 @@ window.OPT='combo';const SM0=true,CB=true;
   {const lk=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshStandardMaterial({color:0x4d9499,roughness:.15,metalness:.25}));lk.scale.set(1.1,.5,1);lk.rotation.x=-Math.PI/2;lk.position.set(SM?18.8:25,-.18,2.4);scene.add(lk);}
   forest(SM?-25.5:-26,-1.5,3.2,4.2,70,0x5f8f55);
   {const lk=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshStandardMaterial({color:0x4d9499,roughness:.15,metalness:.25}));lk.scale.set(1,.6,1);lk.rotation.x=-Math.PI/2;lk.position.set(-27.6,-.18,-1.2);scene.add(lk);}
-  {const g=new THREE.Group();g.position.set(SM?-3.0:-1,-.2,SM?-14.2:-18);window.CITY.LM=window.CITY.LM||{};window.CITY.LM.butte=g;g.scale.setScalar(SM?.84:1);scene.add(g);
-   const hill=new THREE.Mesh(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),M(0x8fb072));hill.scale.set(4.2,2.4,3.2);hill.receiveShadow=true;g.add(hill);
-   const tm=M(0x5f8f55);for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r=.45+Math.random()*.5;const x=Math.cos(a)*r*4.2,z=Math.sin(a)*r*3.2;const y=2.4*Math.sqrt(Math.max(0,1-r*r));const t=new THREE.Mesh(new THREE.SphereGeometry(.3+Math.random()*.15,8,6),tm);t.position.set(x,y+.15,z);t.castShadow=true;g.add(t);}
-   // little houses on the slopes
-   for(let i=0;i<9;i++){const a=-.3+i*.45,r=.7;const x=Math.cos(a)*r*4.2,z=Math.sin(a)*r*3.2;const y=2.4*Math.sqrt(1-r*r);const h=new THREE.Mesh(new THREE.BoxGeometry(.45,.4,.4),M([0xf2e6d0,0xf6d6c0,0xefe5d2][i%3]));h.position.set(x,y+.15,z);h.rotation.y=-a;h.castShadow=true;g.add(h);const rf=new THREE.Mesh(new THREE.ConeGeometry(.36,.25,4).rotateY(Math.PI/4),M(0xb5583e));rf.position.set(x,y+.47,z);rf.rotation.y=-a;g.add(rf);}
-   const w=M(0xfbf8f1),top=2.4;const b=new THREE.Group();b.position.y=top-.1;b.scale.setScalar(1.7);g.add(b);
-    // a small temple on the hilltop
-    {     const hall=new THREE.Group();hall.position.set(.7,0,.1);b.add(hall);const hw=new THREE.Mesh(new THREE.BoxGeometry(.7,.3,.45),M(0xefe2c8));hw.position.y=.15;hall.add(hw);hnRoof(hall,.85,.6,.25,HN.tile,0,.3,0,0,.5);
-     const tree=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,0),M(0x5f8f55));tree.position.set(-.55,.25,.2);b.add(tree);}
-    }
   // things in the sky the visitor can grab and move: each sits in its own wrapper group
   window.CITY.DRAG=window.CITY.DRAG||[];const dragWrap=(o,key)=>{const D=new THREE.Group();scene.add(D);D.add(o);D.userData.dk=key;o.traverse(c=>{if(c.isMesh)c.userData.dragRoot=D;});window.CITY.DRAG.push(D);return D;};
   // ===== outer ring: countryside, train, villages, construction site (all low poly) =====
@@ -1629,7 +1619,7 @@ window.OPT='combo';const SM0=true,CB=true;
    const nearRiver=(x,z,pad)=>{for(let u=0;u<=1;u+=.004){const p=RV.getPointAt(u);if(Math.hypot(p.x-x,p.z-z)<1.3+pad)return true;}return false;};
    // patchwork fields (one instanced mesh, per-instance colour)
    {const cols=[0xe8d58a,0xd9c46e,0xb9cf8a,0xa9c67a,0xc7b0dd,0xe6c79a,0x9fbf7a];const list=[];
-    const EX=[[1.38,112,1.1],[1.38,78,2.2],[1.38,30,2.1],[1.4,-160,2.1],[1.36,-122,2.6],[1.37,-28,2.2],[1.36,150,2.0],[1.25,96,1.2]].map(([s,a,r])=>[ring(s,a*D),r]);
+    const EX=[[1.38,112,1.1],[1.38,78,2.2],[1.38,30,2.1],[1.4,-160,2.1],[1.37,-28,2.2],[1.36,150,2.0],[1.25,96,1.2]].map(([s,a,r])=>[ring(s,a*D),r]);
     const band=(a0,a1,s0,s1)=>{for(let a=a0;a<a1;a+=6.5)for(let s=s0;s<s1;s+=.075){const aa=(a+Math.random()*1.5)*D,ss=s+Math.random()*.01;const p=ring(ss,aa);if(nearRiver(p.x,p.z,.4)||EX.some(([c,r])=>c.distanceTo(p)<r))continue;list.push([p,aa,cols[(Math.random()*cols.length)|0]]);}};
     band(40,130,1.26,1.47);band(-170,-118,1.26,1.47);band(150,162,1.26,1.47);band(-50,-8,1.04,1.12);band(45,128,1.04,1.12);
     const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.04,1),new THREE.MeshStandardMaterial({roughness:.95}),list.length),o=new THREE.Object3D(),c=new THREE.Color();
@@ -1668,14 +1658,6 @@ window.OPT='combo';const SM0=true,CB=true;
    const SIGNS=[];
    village(1.38,30*D,'Portfolio RH','8 km →','https://phuongminhngo.github.io/rh/',[0xb5583e,0xd0607f]);
    village(1.4,-160*D,'Portfolio PM','12 km →','https://phuongminhngo.github.io/pm/',[0x5b6a86,0xb5583e]);
-   // a business district of glass towers
-   {const p=ring(1.36,-122*D),g=new THREE.Group();g.position.copy(p);g.rotation.y=.9;scene.add(g);
-    at(mesh(new THREE.BoxGeometry(3.6,.06,2.6),FM(0xd8d2c6)),g,0,.03,0);
-    const glass=(c1,c2,cols,rows)=>{const [c,x]=cnv(64,128,c1);x.fillStyle=c2;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)x.fillRect(4+i*(56/cols),4+j*(120/rows),56/cols-3,120/rows-3);return new THREE.MeshStandardMaterial({map:tex(c),roughness:.35,metalness:.2});};
-    const gm=[glass('#5f7fa8','#9fc0dc',4,14),glass('#6f8fa0','#c8dde8',3,12),glass('#4f6a8f','#8fb3d5',5,16),glass('#8aa0b4','#dfe9f0',4,10)];
-    for(const [x,z,w,d,h,k,cyl] of[[-1.2,-.7,.55,.55,3.4,0],[-.45,-.85,.5,.5,4.4,2],[.55,-.8,.6,.45,2.6,1],[1.3,-.55,.45,.45,3.8,3,1],[-1.45,.35,.5,.6,2.2,1],[1.35,.5,.55,.5,2.9,0]]){
-     const t=cyl?mesh(new THREE.CylinderGeometry(w/2,w/2,h,8),gm[k]):mesh(new THREE.BoxGeometry(w,h,d),gm[k]);t.position.set(x,h/2,z);g.add(t);at(mesh(new THREE.BoxGeometry(cyl?w*.7:w*.9,.06,cyl?w*.7:d*.9),FM(0xd8d8de)),g,x,h+.03,z);}
-    }
    // signs turn to face the camera around the vertical axis
    anims.push(()=>{const cp=CITY.cam.position;SIGNS.forEach(sg=>{const w=new THREE.Vector3();sg.getWorldPosition(w);sg.rotation.y=Math.atan2(cp.x-w.x,cp.z-w.z)-sg.parent.rotation.y;});});
    // construction site: future projects
@@ -1713,11 +1695,6 @@ window.OPT='combo';const SM0=true,CB=true;
     const crossings=[];{let prev=null;for(let u=0;u<=1;u+=.0005){const q=RV.getPointAt(u),s=Math.sqrt(((q.x-OX)/EA)**2+((q.z-OZ)/EB)**2)-S(Math.atan2((q.z-OZ)/EB,(q.x-OX)/EA));if(prev!=null&&Math.sign(s)!==Math.sign(prev))crossings.push(q.clone());prev=s;}}
     crossings.forEach(q=>{const a=Math.atan2((q.z-OZ)/EB,(q.x-OX)/EA),p=P(a),d=P(a+.001).sub(p);const g=new THREE.Group();g.position.set(p.x,GY,p.z);g.rotation.y=Math.atan2(-d.z,d.x);scene.add(g);
      const rm=FM(0xc23b3b);at(mesh(new THREE.BoxGeometry(3.6,.08,.7),FM(0x6b6058)),g,0,.02,0);for(const z of[-.36,.36]){at(mesh(new THREE.BoxGeometry(3.6,.06,.06),rm),g,0,.45,z);for(let k=0;k<6;k++)at(mesh(new THREE.BoxGeometry(.05,.5,.05),rm),g,-1.75+k*.7,.22,z);for(let k=0;k<5;k++){const dg=mesh(new THREE.BoxGeometry(.05,.62,.04),rm);dg.position.set(-1.4+k*.7,.24,z);dg.rotation.z=k%2?.85:-.85;g.add(dg);}}});
-    // tunnel portals where the line enters the hill
-    {const hc=new THREE.Vector3(SM?-3.0:-1,0,SM?-14.2:-18);const hr=(p)=>Math.sqrt(((p.x-hc.x)/3.53)**2+((p.z-hc.z)/2.69)**2);let prev=null;
-     for(let i=0;i<=720;i++){const a=i/720*Math.PI*2,p=P(a),r=hr(p)-.92;if(prev!=null&&Math.sign(r)!==Math.sign(prev)){const d=P(a+.001).sub(p);const g=new THREE.Group();g.position.set(p.x,GY,p.z);g.rotation.y=Math.atan2(-d.z,d.x)+Math.PI/2;scene.add(g);
-      at(mesh(new THREE.BoxGeometry(1.1,.9,.25),FM(0xd8cbb4)),g,0,.45,0);const hole=new THREE.Mesh(new THREE.CircleGeometry(.32,8,0,Math.PI),M(0x1f1b24));hole.position.set(0,.3,.13*(r>0?1:-1));if(r<0)hole.rotation.y=Math.PI;g.add(hole);const hb=new THREE.Mesh(new THREE.PlaneGeometry(.64,.3),M(0x1f1b24));hb.position.set(0,.15,hole.position.z);hb.rotation.y=hole.rotation.y;g.add(hb);
-      const hole2=hole.clone();hole2.position.z*=-1;hole2.rotation.y+=Math.PI;g.add(hole2);const hb2=hb.clone();hb2.position.z*=-1;hb2.rotation.y+=Math.PI;g.add(hb2);}prev=r;}}
     // a small station on the line
     {const a=96*D,p=P(a),q=ring(TS+.07,a),g=new THREE.Group();g.position.copy(q);g.rotation.y=-a-Math.PI/2+Math.PI;scene.add(g);
      {const e=new THREE.Group();e.position.set(1.3,0,.45);g.add(e);for(const sx of[-1,1])at(mesh(new THREE.BoxGeometry(.04,.8,.04),FM(0x2b4a8f)),e,sx*.3,.4,0);
