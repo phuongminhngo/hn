@@ -21,7 +21,7 @@ Un portfolio en forme de petit Hà Nội en 3D, construit sur le même modèle q
 | Chez Phuong | Phố cổ | À propos, boîte à outils | [#accueil](https://phuongminhngo.github.io/hn/#accueil) |
 | La Poste | Bưu điện | Contact | [#contact](https://phuongminhngo.github.io/hn/#contact) |
 
-Autour : le lac Hoàn Kiếm et Tháp Rùa (cliquer dessus : elle scintille), le pont Thê Húc, Nhà Thờ Lớn, Cột cờ, la pagode Trấn Quốc sur la colline, le fleuve Rouge et ses ponts Long Biên.
+Le plan suit Hà Nội : le fleuve Rouge (Sông Hồng) à l'est avec les ponts Long Biên, le lac de l'Ouest (Hồ Tây) et Trúc Bạch au nord-ouest avec la pagode Trấn Quốc, le lac Hoàn Kiếm au centre avec Tháp Rùa (cliquer dessus : elle scintille) et le pont Thê Húc, le vieux quartier au nord du lac, Nhà Thờ Lớn à l'ouest, Ba Đình et Cột cờ plus loin, Văn Miếu et la gare au sud-ouest, l'Opéra au sud-est. En hiver : fleurs de pêcher et marché du Têt.
 
 Le site est une seule page HTML (Three.js), publiée avec GitHub Pages.
 
